@@ -1,4 +1,6 @@
 import express from "express";
+import errorHandler from "./middlewares/errorHandler.js";
+import AppError from "./errors/App.Error.js";
 
 const app = express();
 
@@ -10,9 +12,14 @@ app.get("/", (req,res)=>{
     });
 });
 
-app.listen(3000, ()=>{
-    console.log("Servidor escuchando en puerto 3000");
+
+app.use((req, res, next) => {
+    next(new AppError("ROUTE_NOT_FOUND"));
 });
+
+
+//Middleware de errores
+app.use(errorHandler);
 
 
 export default app;

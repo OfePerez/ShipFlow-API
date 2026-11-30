@@ -10,10 +10,10 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-        console.log(`🚀 Servidor escuchando en puerto ${PORT}`);
+        console.log(` Servidor escuchando en puerto ${PORT}`);
     });
     } catch (error) {
-    console.error("No se pudo iniciar ShipFlow:", error.message);
+    console.error("No se pudo iniciar ShipFlow:", error);
     process.exit(1);
     }
 };
