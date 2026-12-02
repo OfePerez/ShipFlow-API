@@ -14,7 +14,7 @@ const tokenSchema= new mongoose.Schema(
     },
     expiresAt: {
         type: Date,
-        default: true
+        required: true
     },
     usedAt: {
         type: Date,
@@ -31,6 +31,6 @@ const tokenSchema= new mongoose.Schema(
 }
 );
 
-const invitationToken = mongoose.model("invitationToken", invitationTokenSchema);
+const InvitationToken = mongoose.model("InvitationToken", tokenSchema);
 
-export default invitationToken;
+export default InvitationToken;

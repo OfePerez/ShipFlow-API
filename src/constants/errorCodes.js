@@ -42,6 +42,11 @@ export const ERROR_CODES = {
     ROUTE_NOT_FOUND: {
     statusCode: 404,
     message: "Ruta no encontrada"
-},
+    },
+
+    INVALID_PASSWORD: {
+        statusCode: 400,
+        message: "La contraseña no cumple con los requisitos de seguridad"
+    },
 };
 
